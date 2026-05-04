@@ -1,0 +1,92 @@
+services:
+  api-service:
+    build:
+      context: .
+      dockerfile: api-service/Dockerfile
+    container_name: lab10-api
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lab10
+      SPRING_DATASOURCE_USERNAME: lab10user
+      SPRING_DATASOURCE_PASSWORD: lab10pass
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      - postgres
+      - redis
+      - loki
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    container_name: lab10-auth
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lab10
+      SPRING_DATASOURCE_USERNAME: lab10user
+      SPRING_DATASOURCE_PASSWORD: lab10pass
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      - postgres
+      - redis
+      - loki
+
+  postgres:
+    image: postgres:17
+    container_name: lab10-postgres
+    environment:
+      POSTGRES_DB: lab10
+      POSTGRES_USER: lab10user
+      POSTGRES_PASSWORD: lab10pass
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: lab10-redis
+    ports:
+      - "6379:6379"
+
+  loki:
+    image: grafana/loki:2.9.4
+    container_name: lab10-loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    healthcheck:
+      test: "wget -q -O - http://localhost:3100/ready || exit 1"
+      interval: 10s
+      retries: 5
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: lab10-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+    volumes:
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+    depends_on:
+      loki:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.51.2
+    container_name: lab10-prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=24h'
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    healthcheck:
+      test: "wget -q -O - http://localhost:9090/-/ready || exit 1"
+      interval: 10s
+      retries: 5

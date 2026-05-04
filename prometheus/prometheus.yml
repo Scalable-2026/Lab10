@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: msa-lab10
+    env: dev
+
+scrape_configs:
+  - job_name: api-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['api-service:8081']
+        labels:
+          application: api-service
+
+  - job_name: auth-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['auth-service:8082']
+        labels:
+          application: auth-service
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

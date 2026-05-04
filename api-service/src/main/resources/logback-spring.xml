@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- TODO Step 1: Add <springProperty> to read spring.application.name
+         Example:
+         <springProperty scope="context" name="appName" source="spring.application.name"/>
+    -->
+
+    <!-- TODO Step 2: Add CONSOLE appender
+         Example:
+         <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+             <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+         </appender>
+    -->
+
+    <!-- TODO Step 3: Add LOKI appender (requires loki-logback-appender dependency)
+         Example:
+         <appender name="LOKI" class="com.github.loki4j.logback.Loki4jAppender">
+             <http>
+                 <url>http://loki:3100/loki/api/v1/push</url>
+             </http>
+             <format>
+                 <label>
+                     <pattern>application=${appName},env=dev,level=%level</pattern>
+                 </label>
+                 <message>
+                     <pattern>%-5level [%thread] %logger{36} - %msg%n</pattern>
+                 </message>
+             </format>
+         </appender>
+    -->
+
+    <!-- TODO Step 4: Wire appenders into <root>
+         Example:
+         <root level="INFO">
+             <appender-ref ref="CONSOLE"/>
+             <appender-ref ref="LOKI"/>
+         </root>
+    -->
+
+</configuration>

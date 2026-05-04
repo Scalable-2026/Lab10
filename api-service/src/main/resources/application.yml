@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: api-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lab10}
+    username: ${SPRING_DATASOURCE_USERNAME:lab10user}
+    password: ${SPRING_DATASOURCE_PASSWORD:lab10pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+server:
+  port: 8081
+
+# URL for the auth-service Feign client
+auth-service:
+  url: ${AUTH_SERVICE_URL:http://localhost:8082}
+
+# =====================================================================
+# TODO (Lab step): Expose /actuator/prometheus for Prometheus scraping
+#
+# management:
+#   endpoints:
+#     web:
+#       exposure:
+#         include: health,info,prometheus,metrics
+#   endpoint:
+#     prometheus:
+#       enabled: true
+#   metrics:
+#     tags:
+#       application: ${spring.application.name}
+#       env: dev
+# =====================================================================

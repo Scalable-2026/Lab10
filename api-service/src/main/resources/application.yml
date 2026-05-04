@@ -27,19 +27,15 @@ server:
 auth-service:
   url: ${AUTH_SERVICE_URL:http://localhost:8082}
 
-# =====================================================================
-# TODO (Lab step): Expose /actuator/prometheus for Prometheus scraping
-#
-# management:
-#   endpoints:
-#     web:
-#       exposure:
-#         include: health,info,prometheus,metrics
-#   endpoint:
-#     prometheus:
-#       enabled: true
-#   metrics:
-#     tags:
-#       application: ${spring.application.name}
-#       env: dev
-# =====================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "prometheus,health,info"
+  endpoint:
+    health:
+      show-details: "when-authorized"
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: "true"

@@ -38,10 +38,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
-
-        <!--
-            ===== TODO: Students add these during the lab =====
-
+        <!-- ===== TODO: Students add these during the lab ===== -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
@@ -53,11 +50,8 @@
         <dependency>
             <groupId>com.github.loki4j</groupId>
             <artifactId>loki-logback-appender</artifactId>
-            <version>2.0.0</version>
+            <version>1.5.2</version>
         </dependency>
-
-            ===== End student additions =====
-        -->
     </dependencies>
 
     <build>
